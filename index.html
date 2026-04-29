@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UVic Physics Masters — 8-Week Prep Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0b0f1c;
+  --bg2:      #111827;
+  --bg3:      #1a2235;
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.12);
+  --text:     #e8eaf0;
+  --muted:    #7b849a;
+  --faint:    #404760;
+
+  --violet:   #8b5cf6;
+  --blue:     #3b82f6;
+  --teal:     #06b6d4;
+  --emerald:  #10b981;
+  --amber:    #f59e0b;
+  --rose:     #f43f5e;
+  --gold:     #fbbf24;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans:  'DM Sans', system-ui, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ─── Layout ─────────────────────────────────── */
+.container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+/* ─── Header ────────────────────────────────── */
+#site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(11,15,28,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+.header-inner {
+  max-width: 860px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.header-logo {
+  font-family: var(--font-mono);
+  font-size: 12px; font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  letter-spacing: .04em;
+}
+.week-nav {
+  display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto;
+}
+.week-nav a {
+  font-family: var(--font-mono); font-size: 11px;
+  padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  transition: all .15s;
+}
+.week-nav a:hover { color: var(--text); border-color: var(--border2); background: var(--bg3); text-decoration: none; }
+
+/* ─── Hero ───────────────────────────────────── */
+#hero {
+  padding: 80px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 20% 50%, rgba(139,92,246,0.08) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 70% at 80% 30%, rgba(6,182,212,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-label {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 16px;
+}
+.hero-title {
+  font-family: var(--font-serif); font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700; line-height: 1.15;
+  color: #fff; margin-bottom: 12px;
+}
+.hero-title em { font-style: italic; color: var(--violet); }
+.hero-sub {
+  font-size: 16px; color: var(--muted); max-width: 560px; line-height: 1.6;
+  margin-bottom: 32px;
+}
+.hero-stats {
+  display: flex; gap: 32px; flex-wrap: wrap;
+}
+.stat-item { }
+.stat-num {
+  font-family: var(--font-mono); font-size: 28px; font-weight: 500;
+  color: #fff; display: block; line-height: 1;
+}
+.stat-label {
+  font-size: 12px; color: var(--muted); margin-top: 4px;
+  font-family: var(--font-mono); letter-spacing: .04em;
+}
+
+/* ─── Phase pills ────────────────────────────── */
+.phase-strip {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding: 20px 0 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+.phase-pill {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em;
+  padding: 5px 12px; border-radius: 20px;
+  border: 1px solid;
+}
+.pill-violet { color: var(--violet); border-color: rgba(139,92,246,.3); background: rgba(139,92,246,.07); }
+.pill-emerald { color: var(--emerald); border-color: rgba(16,185,129,.3); background: rgba(16,185,129,.07); }
+.pill-teal { color: var(--teal); border-color: rgba(6,182,212,.3); background: rgba(6,182,212,.07); }
+.pill-amber { color: var(--amber); border-color: rgba(245,158,11,.3); background: rgba(245,158,11,.07); }
+.pill-rose { color: var(--rose); border-color: rgba(244,63,94,.3); background: rgba(244,63,94,.07); }
+
+/* ─── Callout boxes ──────────────────────────── */
+.callout {
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  background: var(--bg2);
+}
+.callout-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.callout-icon {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  padding: 3px 8px; border-radius: 5px;
+  white-space: nowrap;
+}
+.callout-title { font-weight: 500; font-size: 15px; }
+.callout-body { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.callout-body strong { color: var(--text); font-weight: 500; }
+.callout-body ul { padding-left: 18px; margin-top: 8px; }
+.callout-body li { margin-bottom: 4px; }
+.callout.warn .callout-icon { background: rgba(245,158,11,.12); color: var(--amber); }
+.callout.info .callout-icon { background: rgba(6,182,212,.1); color: var(--teal); }
+.callout.edge .callout-icon { background: rgba(244,63,94,.1); color: var(--rose); }
+
+/* ─── Prereqs grid ───────────────────────────── */
+.prereq-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px; margin-top: 16px;
+}
+.prereq-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+}
+.prereq-card-title {
+  font-weight: 500; font-size: 13px; margin-bottom: 6px; color: var(--text);
+}
+.prereq-card-list {
+  list-style: none; font-size: 12px; color: var(--muted);
+}
+.prereq-card-list li { padding: 2px 0; }
+.prereq-card-list li::before { content: "·  "; color: var(--faint); }
+
+/* ─── Section header ─────────────────────────── */
+.section-header {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 20px; margin-top: 48px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-header::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ─── Week cards ─────────────────────────────── */
+.week-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: var(--bg2);
+  transition: border-color .2s;
+}
+.week-card:hover { border-color: var(--border2); }
+.week-card.open { border-color: var(--border2); }
+
+.week-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  user-select: none;
+}
+.week-num-badge {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.week-header-text { flex: 1; min-width: 0; }
+.week-title {
+  font-family: var(--font-serif); font-size: 17px; font-weight: 700;
+  line-height: 1.2; margin-bottom: 3px; color: #fff;
+}
+.week-subtitle { font-size: 12px; color: var(--muted); }
+.week-meta {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.week-hours {
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+  white-space: nowrap;
+}
+.tag {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  padding: 2px 7px; border-radius: 4px; letter-spacing: .04em;
+  white-space: nowrap;
+}
+.tag-prereq { background: rgba(100,116,139,.15); color: #94a3b8; border: 1px solid rgba(100,116,139,.25); }
+.tag-core    { background: rgba(59,130,246,.12);  color: #60a5fa;  border: 1px solid rgba(59,130,246,.25); }
+.tag-edge    { background: rgba(244,63,94,.1);    color: #fb7185;  border: 1px solid rgba(244,63,94,.25); }
+.tag-cm      { background: rgba(16,185,129,.1);   color: #34d399;  border: 1px solid rgba(16,185,129,.25); }
+.tag-qi      { background: rgba(6,182,212,.1);    color: #22d3ee;  border: 1px solid rgba(6,182,212,.25); }
+.chevron-icon {
+  font-size: 10px; color: var(--faint);
+  transition: transform .2s; flex-shrink: 0;
+  margin-left: 4px;
+}
+.week-card.open .chevron-icon { transform: rotate(90deg); }
+
+.week-body {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 20px;
+}
+.week-card.open .week-body { display: block; }
+
+.week-overview {
+  font-size: 14px; color: var(--muted); line-height: 1.65;
+  margin-bottom: 20px;
+}
+.week-overview strong { color: var(--text); font-weight: 500; }
+
+/* ─── Day rows ───────────────────────────────── */
+.days-grid {
+  display: flex; flex-direction: column; gap: 0;
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  margin-bottom: 20px;
+}
+.day-row {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.day-row:last-child { border-bottom: none; }
+.day-row:hover { background: rgba(255,255,255,.02); }
+.day-label {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  color: var(--muted); padding-top: 2px;
+  letter-spacing: .04em;
+}
+.day-content { }
+.day-topic { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.day-subtopics {
+  list-style: none; font-size: 12px; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 4px 0;
+}
+.day-subtopics li { width: 100%; }
+.day-subtopics li::before { content: "→  "; color: var(--faint); }
+.day-badge-col {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  padding-top: 2px;
+}
+
+/* ─── Resources ──────────────────────────────── */
+.resources-label {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--faint);
+  margin-bottom: 10px;
+}
+.resource-list { display: flex; flex-direction: column; gap: 6px; }
+.resource-item {
+  display: flex; gap: 10px; align-items: baseline;
+  font-size: 13px; padding: 8px 12px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px; line-height: 1.5;
+}
+.resource-type {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  padding: 1px 6px; border-radius: 4px; flex-shrink: 0;
+  margin-top: 2px;
+}
+.rtype-book   { background: rgba(139,92,246,.12); color: var(--violet); }
+.rtype-free   { background: rgba(16,185,129,.12); color: var(--emerald); }
+.rtype-video  { background: rgba(244,63,94,.1);   color: #fb7185; }
+.rtype-tool   { background: rgba(6,182,212,.1);   color: var(--teal); }
+.resource-main { flex: 1; min-width: 0; }
+.resource-title { color: var(--text); font-weight: 500; }
+.resource-note { color: var(--muted); font-size: 12px; display: block; margin-top: 1px; }
+.guess-mark {
+  font-family: var(--font-mono); font-size: 10px;
+  background: rgba(245,158,11,.1); color: var(--amber);
+  border: 1px solid rgba(245,158,11,.2);
+  padding: 1px 5px; border-radius: 3px; margin-left: 5px;
+}
+
+/* ─── Review box ─────────────────────────────── */
+.review-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: rgba(139,92,246,.06);
+  border: 1px solid rgba(139,92,246,.18);
+}
+.review-label {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .06em; color: var(--violet); text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.review-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ─── Edge section ───────────────────────────── */
+.edge-section {
+  margin: 56px 0;
+  padding: 32px;
+  border: 1px solid rgba(244,63,94,.2);
+  border-radius: 16px;
+  background: rgba(244,63,94,.03);
+  position: relative;
+  overflow: hidden;
+}
+.edge-section::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(244,63,94,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.edge-title {
+  font-family: var(--font-serif); font-size: 22px; font-weight: 700;
+  color: #fff; margin-bottom: 8px;
+}
+.edge-intro { font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.65; }
+.edge-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+.edge-item {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px;
+}
+.edge-item-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 5px; }
+.edge-item-body { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.edge-item .guess-mark { display: inline-block; margin-left: 0; margin-bottom: 6px; }
+
+/* ─── Progress bar ───────────────────────────── */
+.progress-section {
+  position: sticky; bottom: 0; z-index: 90;
+  padding: 10px 0;
+  background: rgba(11,15,28,0.95);
+  border-top: 1px solid var(--border);
+}
+.progress-inner {
+  max-width: 860px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.progress-label {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  white-space: nowrap;
+}
+.progress-track {
+  flex: 1; height: 3px; background: var(--border);
+  border-radius: 2px; overflow: hidden;
+}
+.progress-fill { height: 100%; background: var(--violet); width: 0%; transition: width .3s; border-radius: 2px; }
+.progress-pct {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  white-space: nowrap; min-width: 32px; text-align: right;
+}
+
+/* ─── Footer ─────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 48px; margin-top: 64px;
+  color: var(--faint); font-size: 12px;
+  font-family: var(--font-mono);
+  line-height: 1.8;
+}
+footer a { color: var(--muted); }
+
+/* ─── Print ──────────────────────────────────── */
+.print-btn {
+  font-family: var(--font-mono); font-size: 11px;
+  padding: 5px 12px; border-radius: 6px;
+  border: 1px solid var(--border2);
+  background: transparent; color: var(--muted);
+  cursor: pointer; margin-left: auto;
+  transition: all .15s;
+}
+.print-btn:hover { color: var(--text); background: var(--bg3); }
+
+@media (max-width: 600px) {
+  .week-meta { display: none; }
+  .hero-stats { gap: 20px; }
+  .edge-grid { grid-template-columns: 1fr; }
+  .day-row { grid-template-columns: 44px 1fr; }
+  .day-badge-col { display: none; }
+}
+
+@media print {
+  body { background: #fff; color: #111; }
+  #site-header, .progress-section, .print-btn { display: none !important; }
+  .week-body { display: block !important; }
+  .week-card { border-color: #ccc; background: #fff; }
+  a { color: #0066cc; }
+  .callout, .resource-item, .prereq-card { background: #f5f5f5; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<header id="site-header">
+  <div class="header-inner">
+    <div class="header-logo">UVic MSc Physics · Prep Plan</div>
+    <nav class="week-nav">
+      <a href="#prereqs">Prereqs</a>
+      <a href="#w1">W1</a><a href="#w2">W2</a><a href="#w3">W3</a><a href="#w4">W4</a>
+      <a href="#w5">W5</a><a href="#w6">W6</a><a href="#w7">W7</a><a href="#w8">W8</a>
+      <a href="#edge">Edge</a>
+    </nav>
+    <button class="print-btn" onclick="window.print()">Print / PDF</button>
+  </div>
+</header>
+
+<!-- ═══════════════════════ HERO ════════════════════════ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-label">University of Victoria · MSc Physics · Condensed Matter &amp; Quantum Information</div>
+    <h1 class="hero-title">8 Weeks to<br><em>Unbeatable</em></h1>
+    <p class="hero-sub">A focused 160-hour pre-masters study plan. Close every prerequisite gap, build the core frameworks, and arrive knowing things most students discover only in year two.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">8</span>
+        <span class="stat-label">weeks</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">160</span>
+        <span class="stat-label">total hours</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">20</span>
+        <span class="stat-label">hrs / week</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">hrs / day</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ BODY ════════════════════════ -->
+<main class="container">
+
+  <!-- Phase legend -->
+  <div class="phase-strip">
+    <span class="phase-pill pill-violet">Wk 1–2 · Foundations</span>
+    <span class="phase-pill pill-emerald">Wk 3–4 · Condensed Matter</span>
+    <span class="phase-pill pill-teal">Wk 5 · Quantum Information</span>
+    <span class="phase-pill pill-amber">Wk 6–7 · Advanced / Edge</span>
+    <span class="phase-pill pill-rose">Wk 8 · Research Skills</span>
+  </div>
+
+  <!-- Callout: how to use -->
+  <div class="callout info">
+    <div class="callout-header">
+      <span class="callout-icon">HOW TO USE</span>
+      <span class="callout-title">Reading this guide</span>
+    </div>
+    <div class="callout-body">
+      Click any week to expand its day-by-day breakdown. Tags indicate: <strong>prereq</strong> = close the gap or you'll struggle; <strong>core</strong> = the real curriculum; <strong>edge</strong> = the 20% that puts you ahead of most incoming students. Resources marked <span class="guess-mark">⚠ assumption</span> are my best guesses — verify against actual syllabi and faculty pages.
+    </div>
+  </div>
+
+  <!-- Callout: assumption warning -->
+  <div class="callout warn">
+    <div class="callout-header">
+      <span class="callout-icon">⚠ ASSUMPTIONS</span>
+      <span class="callout-title">What I'm guessing about</span>
+    </div>
+    <div class="callout-body">
+      <ul>
+        <li><strong>UVic curriculum</strong> — I don't know their exact course sequence. Check the <a href="https://www.uvic.ca/science/physics/" target="_blank">UVic Physics dept page</a> and email your supervisor before committing to this order.</li>
+        <li><strong>Your background</strong> — the plan assumes Griffiths-level QM, calculus-based mechanics, and basic linear algebra. Adjust weeks 1–2 if you're further ahead or behind.</li>
+        <li><strong>"Unbeatable"</strong> — relative to a typical incoming MSc student. Actual competitiveness depends on your research group, supervisor, and topic.</li>
+        <li><strong>4 hours/day concentration</strong> — a guess at a sustainable daily load. Real effective study time varies. Some days you will manage 2 focused hours; others you might do 6.</li>
+        <li><strong>Faculty research areas</strong> — UVic's focus in CM/QI is real, but specific group interests change. Browse <a href="https://www.uvic.ca/science/physics/research/index.php" target="_blank">uvic.ca/science/physics/research</a> before week 8.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── PREREQUISITES ── -->
+  <div id="prereqs">
+    <div class="section-header">Prerequisites checklist</div>
+
+    <div class="callout info" style="margin-bottom: 16px;">
+      <div class="callout-header">
+        <span class="callout-icon">BEFORE YOU BEGIN</span>
+        <span class="callout-title">What you should already know (honestly assess yourself)</span>
+      </div>
+      <div class="callout-body">
+        Be ruthless. If any row below feels shaky, that area is week 1–2 priority. Strong foundations here are worth more than any advanced topic.
+      </div>
+    </div>
+
+    <div class="prereq-grid">
+      <div class="prereq-card">
+        <div class="prereq-card-title">Quantum mechanics</div>
+        <ul class="prereq-card-list">
+          <li>Schrödinger equation (time-dep + ind)</li>
+          <li>Dirac notation fluency</li>
+          <li>Harmonic oscillator + ladder ops</li>
+          <li>Angular momentum &amp; spin</li>
+          <li>Perturbation theory</li>
+        </ul>
+      </div>
+      <div class="prereq-card">
+        <div class="prereq-card-title">Classical mechanics</div>
+        <ul class="prereq-card-list">
+          <li>Lagrangian &amp; Hamiltonian formalism</li>
+          <li>Poisson brackets</li>
+          <li>Normal modes, small oscillations</li>
+          <li>Canonical transformations (ideally)</li>
+        </ul>
+      </div>
+      <div class="prereq-card">
+        <div class="prereq-card-title">Electromagnetism</div>
+        <ul class="prereq-card-list">
+          <li>Maxwell's equations (differential form)</li>
+          <li>Multipole expansion</li>
+          <li>Boundary value problems</li>
+          <li>EM waves, polarisation</li>
+        </ul>
+      </div>
+      <div class="prereq-card">
+        <div class="prereq-card-title">Mathematics</div>
+        <ul class="prereq-card-list">
+          <li>Linear algebra (eigenvalues, diagonalisation)</li>
+          <li>Multivariable calculus</li>
+          <li>ODEs &amp; PDEs (separation of variables)</li>
+          <li>Basic complex numbers &amp; functions</li>
+        </ul>
+      </div>
+      <div class="prereq-card">
+        <div class="prereq-card-title">Statistical mechanics</div>
+        <ul class="prereq-card-list">
+          <li>Thermodynamic potentials</li>
+          <li>Canonical &amp; grand canonical ensembles</li>
+          <li>Boltzmann distribution</li>
+          <li>Ideal quantum gases</li>
+        </ul>
+      </div>
+      <div class="prereq-card">
+        <div class="prereq-card-title">Programming</div>
+        <ul class="prereq-card-list">
+          <li>Python (NumPy, SciPy, Matplotlib)</li>
+          <li>Basic Git / version control</li>
+          <li>LaTeX for equations &amp; documents</li>
+          <li>Jupyter notebooks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ WEEK CARDS ══════════════ -->
+  <div class="section-header">8-Week plan</div>
+  <div id="week-cards"></div>
+
+  <!-- ══════════════ EDGE SECTION ══════════════ -->
+  <div class="edge-section" id="edge">
+    <div class="edge-title">The unbeatable edge — summary</div>
+    <p class="edge-intro">These are the specific things most incoming MSc students do <em>not</em> know. They are not exotic — they are the foundations of current research. Arriving fluent in even two or three of these will make you the student supervisors fight over. <span class="guess-mark">⚠ subjective</span></p>
+    <div class="edge-grid" id="edge-items"></div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <div class="container">
+    <div>Generated as a study aid · Not an official UVic document</div>
+    <div>Verify all resource URLs — links can change. Syllabi updated: check dept website.</div>
+    <div style="margin-top: 8px;">
+      Deploy to GitHub Pages: upload this file as <code style="color: var(--muted);">index.html</code> in a public repo → Settings → Pages → Deploy from branch.
+    </div>
+  </div>
+</footer>
+
+<!-- Progress bar -->
+<div class="progress-section">
+  <div class="progress-inner">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+    <span class="progress-pct" id="prog-pct">0 / 8</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════ DATA ═══════════════════════ -->
+<script>
+const WEEKS = [
+  {
+    id: "w1",
+    num: 1, phase: "foundations",
+    color: "#8b5cf6",
+    title: "Mathematical Arsenal",
+    subtitle: "The language modern physics is written in",
+    tags: ["prereq"],
+    overview: "Gaps here silently undermine everything else. SVD reappears in tensor networks, group theory underlies symmetry-protected phases, and complex analysis is the backbone of Green's functions. One focused week here prevents six months of confusion later.",
+    days: [
+      {
+        day: "Mon", topic: "Linear algebra — the deep version",
+        subtopics: ["SVD & spectral theorem (not just diagonalisation)", "Tensor products & Kronecker structure", "Bilinear forms, inner product spaces"],
+        badge: "prereq"
+      },
+      {
+        day: "Tue", topic: "Complex analysis",
+        subtopics: ["Contour integration & the residue theorem", "Analytic continuation & branch cuts", "Cauchy's integral formula — applications"],
+        badge: "prereq"
+      },
+      {
+        day: "Wed", topic: "Group theory for physicists",
+        subtopics: ["Representations, characters, reducibility", "SO(3) and SU(2) — the double cover", "Crystallographic point groups (preview)"],
+        badge: "core"
+      },
+      {
+        day: "Thu", topic: "Green's functions & spectral methods",
+        subtopics: ["Sturm–Liouville theory", "Green's function construction for ODEs", "Fourier + Laplace methods fluency"],
+        badge: "prereq"
+      },
+      {
+        day: "Fri", topic: "Differential geometry — intuition",
+        subtopics: ["Manifolds, tangent & cotangent spaces", "Differential forms (wedge product, exterior derivative)", "Fibre bundles — why Berry phase needs this"],
+        badge: "edge"
+      }
+    ],
+    resources: [
+      { title: "Arfken, Weber & Harris — Mathematical Methods for Physicists (7th ed.)", type: "book", note: "Ch. 6 (complex analysis), Ch. 11 (group theory), Ch. 17 (Green's functions). The standard reference." },
+      { title: "Napkin Project — Evan Chen", url: "https://web.evanchen.cc/napkin.html", type: "free", note: "Free PDF. Builds rigorous intuition for algebra and topology. Surprisingly digestible.", guess: false },
+      { title: "3Blue1Brown — Essence of Linear Algebra (YouTube)", url: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab", type: "video", note: "Watch on day 1. Fills geometric intuition gaps fast." },
+      { title: "Tung — Group Theory in Physics", type: "book", note: "More physics-focused than standard math texts. Chapters 3–5.", guess: true }
+    ],
+    review: "Prove that the SVD of a matrix A gives you the best rank-k approximation (Eckart–Young theorem). Write the character table for the C₂ᵥ point group. Evaluate ∮ e^z / (z²+1) dz around a contour enclosing z=i."
+  },
+  {
+    id: "w2",
+    num: 2, phase: "foundations",
+    color: "#6366f1",
+    title: "Quantum Mechanics — Graduate Level",
+    subtitle: "From Griffiths to Sakurai",
+    tags: ["prereq", "core"],
+    overview: "Griffiths gets you through undergraduate physics. Sakurai is the mental model you need for research. The key upgrade is: operators first, wavefunctions second — and a fluent working relationship with density matrices and entanglement.",
+    days: [
+      {
+        day: "Mon", topic: "Postulates + measurement theory",
+        subtopics: ["POVMs, projection operators, Lüders rule", "Density matrices & partial trace (deeply)", "Quantum vs classical uncertainty"],
+        badge: "prereq"
+      },
+      {
+        day: "Tue", topic: "Harmonic oscillator + coherent states",
+        subtopics: ["Ladder operator method — all results algebraically", "Coherent states & their properties", "Squeezed states (preview)"],
+        badge: "core"
+      },
+      {
+        day: "Wed", topic: "Angular momentum & spin",
+        subtopics: ["SO(3) vs SU(2) — half-integer spins", "Addition of angular momenta, CG coefficients", "Wigner–Eckart theorem"],
+        badge: "prereq"
+      },
+      {
+        day: "Thu", topic: "Approximation methods",
+        subtopics: ["Time-independent perturbation theory (degenerate + non-deg)", "Fermi's golden rule derivation", "Variational method — why it works"],
+        badge: "prereq"
+      },
+      {
+        day: "Fri", topic: "Identical particles & path integrals",
+        subtopics: ["Symmetrisation & anti-symmetrisation — the right way", "Fock space preview", "Feynman path integral — intuition and partition function connection"],
+        badge: "edge"
+      }
+    ],
+    resources: [
+      { title: "Sakurai & Napolitano — Modern Quantum Mechanics (3rd ed.)", type: "book", note: "The single most important book on this list. Read Ch. 1–5." },
+      { title: "Shankar — Principles of Quantum Mechanics (2nd ed.)", type: "book", note: "Excellent for path integrals and formalism. Chapter 8 on path integrals is the clearest intro I know.", guess: true },
+      { title: "MIT OCW 8.05 — Quantum Physics II (Lecture Notes)", url: "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/", type: "free", note: "Barton Zwiebach's notes. Free. Covers density matrices and measurement beautifully." }
+    ],
+    review: "Derive the ground state energy of the helium atom using the variational method with a screened hydrogen wavefunction. Write the density matrix for a spin-1/2 in state cos(θ/2)|↑⟩ + sin(θ/2)e^{iφ}|↓⟩. Compute its purity. What does Tr(ρ²) < 1 mean physically?"
+  },
+  {
+    id: "w3",
+    num: 3, phase: "condmat",
+    color: "#10b981",
+    title: "Statistical Mechanics + Phase Transitions",
+    subtitle: "The engine of condensed matter physics",
+    tags: ["core", "cm"],
+    overview: "Half of condensed matter is asking: what does a many-body system do at finite temperature? Landau theory and the renormalisation group give you a language for every phase transition you will ever encounter — in magnets, superconductors, and topological systems.",
+    days: [
+      {
+        day: "Mon", topic: "Quantum statistical mechanics",
+        subtopics: ["Grand canonical ensemble, chemical potential", "Fermi–Dirac & Bose–Einstein distributions — derive them", "Density of states and its consequences"],
+        badge: "prereq"
+      },
+      {
+        day: "Tue", topic: "The Ising model",
+        subtopics: ["Exact 1D solution by transfer matrices", "Mean field theory — derive self-consistency", "Critical exponents and universality (intro)"],
+        badge: "core"
+      },
+      {
+        day: "Wed", topic: "Landau theory",
+        subtopics: ["Order parameters and symmetry breaking", "Free energy expansion — why only even powers (for Z₂)", "First vs second order transitions, tricritical points"],
+        badge: "core"
+      },
+      {
+        day: "Thu", topic: "Goldstone theorem & SSB",
+        subtopics: ["Spontaneous symmetry breaking — formal statement", "Goldstone's theorem + massive vs massless modes", "Higgs mechanism (brief, for context)"],
+        badge: "core"
+      },
+      {
+        day: "Fri", topic: "Renormalisation group — intuition",
+        subtopics: ["Block spin RG — Wilson's idea", "RG flow diagrams, fixed points, relevant/irrelevant operators", "Why universality classes exist"],
+        badge: "edge"
+      }
+    ],
+    resources: [
+      { title: "Kardar — Statistical Physics of Fields", type: "book", note: "Pairs with the MIT OCW lectures. The clearest treatment of RG I've found.", guess: true },
+      { title: "Goldenfeld — Lectures on Phase Transitions and the RG", type: "book", note: "More pedagogical than Kardar. Excellent on universality. Read Ch. 1–7." },
+      { title: "MIT OCW 8.334 — Statistical Mechanics II (Kardar's notes)", url: "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/", type: "free", note: "Free lecture notes + problem sets. Directly matches the textbook." }
+    ],
+    review: "Using transfer matrices, show that the 1D Ising model has no phase transition at finite T. Then use mean field theory to find the critical temperature for the 2D Ising model on a square lattice. What does the discrepancy tell you about mean field theory?"
+  },
+  {
+    id: "w4",
+    num: 4, phase: "condmat",
+    color: "#059669",
+    title: "Condensed Matter Foundations",
+    subtitle: "Bloch, bands, and second quantisation",
+    tags: ["core", "cm"],
+    overview: "This is the bread and butter of any condensed matter MSc. Second quantisation is not just notation — it is the natural language for everything from Hubbard models to topological insulators. Know it so well it becomes reflex.",
+    days: [
+      {
+        day: "Mon", topic: "Crystal structure to band theory",
+        subtopics: ["Bravais lattices, reciprocal lattice, Brillouin zones", "Bloch's theorem — proof and implications", "Nearly-free electron model vs tight-binding"],
+        badge: "prereq"
+      },
+      {
+        day: "Tue", topic: "Tight-binding models in depth",
+        subtopics: ["1D chain → Su-Schrieffer-Heeger model (preview)", "2D lattices: square, honeycomb (graphene)", "Fermi surfaces from band structure"],
+        badge: "core"
+      },
+      {
+        day: "Wed", topic: "Second quantisation",
+        subtopics: ["Creation/annihilation operators for bosons & fermions", "Field operators & normal ordering", "Expressing H, ρ, and observables in Fock space"],
+        badge: "core"
+      },
+      {
+        day: "Thu", topic: "Many-body Hamiltonians",
+        subtopics: ["Hubbard model: t, U, and their competition", "Heisenberg model from Hubbard (strong coupling limit)", "Jordan–Wigner transformation"],
+        badge: "core"
+      },
+      {
+        day: "Fri", topic: "Fermi liquid + BCS preview",
+        subtopics: ["Quasiparticle concept — Landau's argument", "BCS wavefunction and Cooper pairs (intuition)", "Gap equation (sketch), energy scales"],
+        badge: "edge"
+      }
+    ],
+    resources: [
+      { title: "Ashcroft & Mermin — Solid State Physics", type: "book", note: "The canonical reference. Ch. 8–10 (band theory), Ch. 2 (reciprocal lattice). Warning: it predates second quantisation notation — supplement with Altland & Simons." },
+      { title: "Altland & Simons — Condensed Matter Field Theory (2nd ed.)", type: "book", note: "The graduate-level companion to A&M. Chapter 2 (second quantisation) is essential. Harder but closer to research language." },
+      { title: "Simon — The Oxford Solid State Basics", type: "book", note: "Much more accessible than A&M. Good for building physical intuition first.", guess: false }
+    ],
+    review: "Derive the band structure of graphene using the tight-binding model on a honeycomb lattice. Show that the two bands touch at the K and K' points. What symmetry protects this touching? Write the Hubbard Hamiltonian in second-quantised form for a 4-site chain with open boundary conditions."
+  },
+  {
+    id: "w5",
+    num: 5, phase: "qi",
+    color: "#06b6d4",
+    title: "Quantum Information Foundations",
+    subtitle: "The other half of your research toolkit",
+    tags: ["core", "qi"],
+    overview: "Quantum information is not just about quantum computers — it gives condensed matter physicists a powerful language for entanglement, phase transitions, and topological order. The two fields have merged at the research frontier; you need both.",
+    days: [
+      {
+        day: "Mon", topic: "Qubits, gates, and circuits",
+        subtopics: ["Qubit as geometric object (Bloch sphere)", "Universal gate sets — why CNOT + single-qubit", "Circuit complexity, depth, and reversibility"],
+        badge: "prereq"
+      },
+      {
+        day: "Tue", topic: "Quantum channels",
+        subtopics: ["CPTP maps — Kraus operators", "Choi–Jamiołkowski isomorphism", "Depolarising, dephasing, amplitude damping channels"],
+        badge: "core"
+      },
+      {
+        day: "Wed", topic: "Entanglement theory",
+        subtopics: ["Schmidt decomposition & entanglement entropy", "Bell inequalities — CHSH, Tsirelson's bound", "Entanglement measures: negativity, concurrence"],
+        badge: "core"
+      },
+      {
+        day: "Thu", topic: "Quantum algorithms",
+        subtopics: ["Quantum Fourier transform — construction", "Shor's algorithm — why it works (sketch)", "Grover's algorithm + amplitude amplification"],
+        badge: "core"
+      },
+      {
+        day: "Fri", topic: "Quantum error correction intro",
+        subtopics: ["3-qubit repetition code", "Stabiliser formalism — generators, syndrome measurement", "CSS codes and the 7-qubit Steane code"],
+        badge: "edge"
+      }
+    ],
+    resources: [
+      { title: "Nielsen & Chuang — Quantum Computation and Quantum Information", type: "book", note: "THE reference. Read Ch. 2 (linear algebra review), 4 (circuits), 8 (channels), 9 (distance measures), 10 (QEC). Not cover-to-cover — use it as a reference." },
+      { title: "Preskill — Quantum Computation Lecture Notes (Caltech)", url: "http://theory.caltech.edu/~preskill/ph229/", type: "free", note: "Free. Chapter 5 (fault tolerance) and Chapter 9 (entanglement) are particularly good." },
+      { title: "Wilde — Quantum Information Theory (2nd ed.)", url: "https://arxiv.org/abs/1106.1445", type: "free", note: "Full book free on arXiv. More rigorous than N&C. Good for channel capacity and entropy." }
+    ],
+    review: "Prove that every quantum channel has a Kraus representation. Show that the no-cloning theorem follows from linearity of quantum mechanics. Write the stabiliser generators for the 5-qubit perfect code and identify the logical X and Z operators."
+  },
+  {
+    id: "w6",
+    num: 6, phase: "advanced",
+    color: "#f59e0b",
+    title: "Topological Phases of Matter",
+    subtitle: "Where condensed matter meets topology",
+    tags: ["edge", "cm"],
+    overview: "Topology has transformed condensed matter physics since ~2005. This is the primary research frontier at the CM/QI intersection, and understanding it deeply — not just the buzzwords — will set you apart immediately. The key insight: some phases are distinguished by global properties of wavefunctions that cannot be changed smoothly.",
+    days: [
+      {
+        day: "Mon", topic: "Berry phase & geometric phases",
+        subtopics: ["Adiabatic theorem — rigorous statement", "Berry connection, Berry curvature, Berry phase", "Aharonov–Bohm effect as Berry phase"],
+        badge: "edge"
+      },
+      {
+        day: "Tue", topic: "The SSH model",
+        subtopics: ["Polyacetylene chain — two limits", "Winding number as topological invariant", "Bulk-boundary correspondence — edge states appear"],
+        badge: "edge"
+      },
+      {
+        day: "Wed", topic: "Integer quantum Hall effect",
+        subtopics: ["Landau levels — exact degeneracy", "Chern number (TKNN formula — sketch)", "Chiral edge modes and their robustness"],
+        badge: "edge"
+      },
+      {
+        day: "Thu", topic: "Topological insulators",
+        subtopics: ["Time-reversal symmetry & Kramers pairs", "Z₂ invariant — physical meaning", "3D topological insulators: surface Dirac cone"],
+        badge: "edge"
+      },
+      {
+        day: "Fri", topic: "Symmetry-protected topological phases",
+        subtopics: ["Symmetry classes (Altland–Zirnbauer 10-fold way)", "Periodic table of topological insulators/superconductors", "Transition between trivial and topological phases"],
+        badge: "edge"
+      }
+    ],
+    resources: [
+      { title: "Asbóth, Oroszlány, Pályi — Short Course on Topological Insulators", url: "https://arxiv.org/abs/1509.02295", type: "free", note: "Free PDF. 160 pages. The best entry point to this topic — starts from SSH and builds carefully. Highly recommended." },
+      { title: "Bernevig & Hughes — Topological Insulators and Topological Superconductors", type: "book", note: "The standard textbook. More advanced than Asbóth. Read after the short course." },
+      { title: "Vanderbilt — Berry Phases in Electronic Structure Theory", type: "book", note: "Definitive treatment of Berry phase in solid state. Chapter 1–3 for essentials.", guess: true }
+    ],
+    review: "Compute the winding number of the SSH model in both the trivial and topological phases. Show analytically that a topological boundary condition (one interface between the two phases) must host a zero-energy state. What happens to this state if you break chiral symmetry?"
+  },
+  {
+    id: "w7",
+    num: 7, phase: "advanced",
+    color: "#f97316",
+    title: "Quantum Error Correction + Tensor Networks",
+    subtitle: "The computational backbone of quantum research",
+    tags: ["edge", "qi"],
+    overview: "Surface codes are the leading architecture for fault-tolerant quantum computing and appear throughout CM/QI research. Tensor networks you already know from the previous plan — this week deepens and connects them to quantum error correction and topological order (the toric code is both).",
+    days: [
+      {
+        day: "Mon", topic: "Stabiliser formalism in depth",
+        subtopics: ["Pauli group, stabiliser states, stabiliser codes", "Syndrome measurement without collapsing logical info", "Transversal gates and their limitations"],
+        badge: "edge"
+      },
+      {
+        day: "Tue", topic: "The toric code & surface codes",
+        subtopics: ["Kitaev's toric code — vertex and plaquette operators", "Logical qubits from topology", "Surface code threshold (~1%), lattice surgery"],
+        badge: "edge"
+      },
+      {
+        day: "Wed", topic: "Tensor networks — deepen & connect",
+        subtopics: ["MPS + DMRG review (connect to your 20h plan)", "Projected entangled pair states (PEPS) for 2D", "MERA and its connection to holography (AdS/CFT preview)"],
+        badge: "edge"
+      },
+      {
+        day: "Thu", topic: "Majorana fermions + Kitaev chain",
+        subtopics: ["Bogoliubov–de Gennes formalism", "Kitaev chain — topological superconductor in 1D", "Majorana zero modes and non-Abelian statistics"],
+        badge: "edge"
+      },
+      {
+        day: "Fri", topic: "Topological quantum computation",
+        subtopics: ["Anyons: abelian and non-abelian", "Braiding — computation by world-line topology", "Physical candidates: FQH states, Majorana platforms"],
+        badge: "edge"
+      }
+    ],
+    resources: [
+      { title: "Fowler et al. — Surface codes: towards practical large-scale QC (2012)", url: "https://arxiv.org/abs/1208.0928", type: "free", note: "The key surface code paper. Read §1–3. 97 pages but most is figures and tables." },
+      { title: "Nayak et al. — Non-Abelian anyons and topological quantum computation (2008)", url: "https://arxiv.org/abs/cond-mat/0707.1889", type: "free", note: "The definitive review. 118 pages. Use as reference — read §1–2 and §III carefully now." },
+      { title: "Kitaev — Unpaired Majorana fermions in quantum wires (2001)", url: "https://arxiv.org/abs/cond-mat/0010440", type: "free", note: "4 pages. Original Kitaev chain paper. Remarkably readable." }
+    ],
+    review: "Show that the toric code ground state is 4-fold degenerate on a torus. Identify the four logical operators. Why is this degeneracy topologically protected? Write the Kitaev chain Hamiltonian in Bogoliubov–de Gennes form and find the condition for the topological phase (|μ| < 2|t|)."
+  },
+  {
+    id: "w8",
+    num: 8, phase: "research",
+    color: "#f43f5e",
+    title: "Research Skills + Frontier",
+    subtitle: "Becoming a physicist, not just a student",
+    tags: ["edge"],
+    overview: "The difference between a good student and a good researcher is not more knowledge — it is the ability to find, read, and build on existing work, write clearly, and work efficiently with computational tools. This week focuses on exactly that.",
+    days: [
+      {
+        day: "Mon", topic: "Many-body Green's functions",
+        subtopics: ["Imaginary-time (Matsubara) formalism", "Spectral function & ARPES connection", "Self-energy, quasiparticle lifetime, Dyson's equation"],
+        badge: "edge"
+      },
+      {
+        day: "Tue", topic: "Numerical methods for quantum systems",
+        subtopics: ["Exact diagonalisation — sparse matrix techniques", "Quantum Monte Carlo — sign problem intuition", "QuTiP for open quantum systems (hands-on)"],
+        badge: "core"
+      },
+      {
+        day: "Wed", topic: "Research toolchain",
+        subtopics: ["LaTeX + BibTeX: paper-quality documents", "Python scientific stack: NumPy, SciPy, Matplotlib fluency", "Git workflow for research code"],
+        badge: "prereq"
+      },
+      {
+        day: "Thu", topic: "Read your future supervisor's papers",
+        subtopics: ["Browse UVic physics faculty research pages", "Read 2 recent papers from groups you're interested in", "Write a one-page summary for each: model / method / result"],
+        badge: "edge"
+      },
+      {
+        day: "Fri", topic: "Synthesis + research statement",
+        subtopics: ["Write a 2-page 'what I want to work on' document", "Identify 3 open questions from the papers you read", "Practice explaining your background to a non-expert in 5 minutes"],
+        badge: "edge"
+      }
+    ],
+    resources: [
+      { title: "Fetter & Walecka — Quantum Theory of Many-Particle Systems", type: "book", note: "Standard reference for many-body Green's functions. Ch. 7–9 for finite temperature (Matsubara). Dense.", guess: false },
+      { title: "QuTiP — Quantum Toolbox in Python", url: "https://qutip.org/", type: "tool", note: "The standard Python library for open quantum systems simulation. Free, well-documented." },
+      { title: "UVic Physics Research Groups", url: "https://www.uvic.ca/science/physics/research/index.php", type: "free", note: "Browse faculty pages. Find 2–3 groups whose work excites you before this week.", guess: false },
+      { title: "Krane — How to read a physics paper (various blog versions)", type: "free", note: "⚠ Assumption: no single canonical source. Search 'how to read a physics paper'; several good blog posts exist.", guess: true }
+    ],
+    review: "Using QuTiP, simulate the Jaynes–Cummings model with decay and plot the Wigner function of the cavity state at t = 0, t = π/2g, and t = π/g. Write the Dyson equation for the full Green's function and explain in words what the self-energy represents physically."
+  }
+];
+
+const EDGE_ITEMS = [
+  {
+    title: "Topological invariants",
+    body: "Most students learn band theory. Fewer understand Chern numbers, winding numbers, and Z₂ invariants. This is the vocabulary of modern condensed matter.",
+    guess: false
+  },
+  {
+    title: "Second quantisation as reflex",
+    body: "Not as notation — as the natural way to think about many-body systems. Write any Hamiltonian in Fock space without thinking.",
+    guess: false
+  },
+  {
+    title: "Stabiliser formalism",
+    body: "The underlying language of every serious quantum error correction paper. Most QI students gloss over it; mastering it takes 2 days.",
+    guess: false
+  },
+  {
+    title: "Tensor networks (MPS/DMRG)",
+    body: "You already have a 20h plan for this. Showing up knowing DMRG is rare among incoming masters students. Use it.",
+    guess: false
+  },
+  {
+    title: "Renormalisation group intuition",
+    body: "Understanding RG flow diagrams — not just the calculation — lets you classify every phase transition you encounter.",
+    guess: true
+  },
+  {
+    title: "Lindblad + open quantum systems",
+    body: "From your previous plan. Knowing the vectorisation / purification tricks for Lindblad evolution is research-level knowledge.",
+    guess: false
+  },
+  {
+    title: "Matsubara Green's functions",
+    body: "The imaginary-time formalism is used in virtually every condensed matter calculation at finite T. Most students first see it in year 2.",
+    guess: false
+  },
+  {
+    title: "QuTiP / TeNPy proficiency",
+    body: "Arriving able to simulate a Lindblad system or run DMRG on day 1 of the program is a significant practical advantage.",
+    guess: false
+  }
+];
+
+// ─── Render weeks ───────────────────────────────────────
+const container = document.getElementById("week-cards");
+let completed = new Set(JSON.parse(localStorage.getItem("uvic-plan-done") || "[]"));
+
+function save() {
+  localStorage.setItem("uvic-plan-done", JSON.stringify([...completed]));
+  const pct = Math.round(completed.size / WEEKS.length * 100);
+  document.getElementById("prog-fill").style.width = pct + "%";
+  document.getElementById("prog-pct").textContent = completed.size + " / " + WEEKS.length;
+}
+
+const typeClass = { book: "rtype-book", free: "rtype-free", video: "rtype-video", tool: "rtype-tool" };
+const typeLabel = { book: "book", free: "free", video: "video", tool: "tool" };
+
+function tagHtml(tags) {
+  return tags.map(t => {
+    if (t === "prereq") return `<span class="tag tag-prereq">prereq</span>`;
+    if (t === "core")   return `<span class="tag tag-core">core</span>`;
+    if (t === "edge")   return `<span class="tag tag-edge">edge ✦</span>`;
+    if (t === "cm")     return `<span class="tag tag-cm">cond-mat</span>`;
+    if (t === "qi")     return `<span class="tag tag-qi">QI</span>`;
+    return "";
+  }).join(" ");
+}
+
+WEEKS.forEach(w => {
+  const card = document.createElement("div");
+  card.className = "week-card" + (completed.has(w.id) ? " open" : "");
+  card.id = w.id;
+
+  const daysHtml = w.days.map(d => `
+    <div class="day-row">
+      <div class="day-label">${d.day}</div>
+      <div class="day-content">
+        <div class="day-topic">${d.topic}</div>
+        <ul class="day-subtopics">${d.subtopics.map(s => `<li>${s}</li>`).join("")}</ul>
+      </div>
+      <div class="day-badge-col">${tagHtml([d.badge])}</div>
+    </div>`).join("");
+
+  const resHtml = w.resources.map(r => `
+    <li class="resource-item">
+      <span class="resource-type ${typeClass[r.type]}">${typeLabel[r.type]}</span>
+      <div class="resource-main">
+        ${r.url
+          ? `<a class="resource-title" href="${r.url}" target="_blank" rel="noopener">${r.title}</a>`
+          : `<span class="resource-title">${r.title}</span>`}
+        <span class="resource-note">${r.note}${r.guess ? ' <span class="guess-mark">⚠ assumption</span>' : ""}</span>
+      </div>
+    </li>`).join("");
+
+  card.innerHTML = `
+    <div class="week-header">
+      <div class="week-num-badge" style="background:${w.color}22; color:${w.color}; border:1px solid ${w.color}33;">
+        W${w.num}
+      </div>
+      <div class="week-header-text">
+        <div class="week-title">${w.title}</div>
+        <div class="week-subtitle">${w.subtitle}</div>
+      </div>
+      <div class="week-meta">
+        ${tagHtml(w.tags)}
+        <span class="week-hours">20 h</span>
+      </div>
+      <div class="chevron-icon">▶</div>
+    </div>
+    <div class="week-body">
+      <p class="week-overview">${w.overview}</p>
+      <div class="days-grid">${daysHtml}</div>
+      <div class="resources-label">Key resources</div>
+      <ul class="resource-list">${resHtml}</ul>
+      <div class="review-box">
+        <div class="review-label">Weekly review challenge</div>
+        <div class="review-text">${w.review}</div>
+      </div>
+      <div style="margin-top:14px; display:flex; align-items:center; gap:10px;">
+        <button
+          class="mark-done-btn"
+          onclick="toggleDone('${w.id}', this)"
+          style="font-family:var(--font-mono);font-size:11px;padding:5px 12px;border-radius:6px;border:1px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;"
+        >${completed.has(w.id) ? "✓ Done" : "Mark as done"}</button>
+      </div>
+    </div>`;
+
+  card.querySelector(".week-header").addEventListener("click", e => {
+    if (e.target.closest(".mark-done-btn")) return;
+    card.classList.toggle("open");
+  });
+
+  container.appendChild(card);
+});
+
+function toggleDone(id, btn) {
+  const card = document.getElementById(id);
+  if (completed.has(id)) {
+    completed.delete(id);
+    btn.textContent = "Mark as done";
+    btn.style.color = "var(--muted)";
+  } else {
+    completed.add(id);
+    btn.textContent = "✓ Done";
+    btn.style.color = "var(--emerald)";
+  }
+  save();
+}
+
+// ─── Render edge items ─────────────────────────────────
+const edgeGrid = document.getElementById("edge-items");
+EDGE_ITEMS.forEach(e => {
+  const div = document.createElement("div");
+  div.className = "edge-item";
+  div.innerHTML = `
+    ${e.guess ? `<span class="guess-mark">⚠ subjective</span>` : ""}
+    <div class="edge-item-title">${e.title}</div>
+    <div class="edge-item-body">${e.body}</div>`;
+  edgeGrid.appendChild(div);
+});
+
+// ─── Init progress ─────────────────────────────────────
+save();
+
+// ─── Highlight active nav link on scroll ──────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const id = e.target.id;
+    const link = document.querySelector(`.week-nav a[href="#${id}"]`);
+    if (link) {
+      if (e.isIntersecting) link.style.color = "var(--text)";
+      else link.style.color = "";
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll("[id]").forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
